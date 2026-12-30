@@ -737,7 +737,6 @@
         <button class="filter-btn" data-filter="day1" onclick="filterMissions('day1', this)">Day 1 (PLC)</button>
         <button class="filter-btn" data-filter="day2" onclick="filterMissions('day2', this)">Day 2 (HMI)</button>
         <button class="filter-btn" data-filter="day3" onclick="filterMissions('day3', this)">Day 3 (VFD/Servo)</button>
-        <button class="filter-btn" data-filter="opt" onclick="filterMissions('opt', this)">Optional</button>
       </div>
     </div>
 
@@ -813,7 +812,7 @@
           <ul>
             <li>ซอฟต์แวร์ Delta Industrial Automation ออกแบบสำหรับ <strong>Windows 10/11 (x86/x64)</strong> โดยตรง</li>
             <li>หากใช้ MacBook แนะนำให้ใช้โน้ตบุ๊ก Windows สำรอง หรือแจ้งผู้สอนล่วงหน้าก่อนวันอบรมเพื่อจัดเตรียมเครื่องคู่กับเพื่อนในห้องแล็บ</li>
-            <li>หากพื้นที่เหลือน้อย ให้ลงเฉพาะ <strong>Mission 01–06</strong> (ข้าม Mission 07 Optional ได้เลย) และลบไฟล์ <code>.zip</code> หลังติดตั้งเสร็จเพื่อคืนพื้นที่ ~4.16 GB</li>
+            <li>หากพื้นที่เหลือน้อย แนะนำให้ลบไฟล์ <code>.zip</code> หลังติดตั้งเสร็จเพื่อคืนพื้นที่ ~4.16 GB</li>
           </ul>
         </div>
       </div>
@@ -837,13 +836,13 @@
         title: "COMMGR (ตัวกลางเชื่อมต่อ PLC)",
         desc: "Communication Manager สำหรับเชื่อมต่อคอมพิวเตอร์กับ PLC AS320T (ติดตั้งเป็นตัวแรกก่อน ISPSoft)",
         searchKey: "COMMGR",
-        url: "https://www.deltaww.com/en-US/DownloadCenter",
+        url: "https://www.deltaww.com/en-US/service-support/download-center?sectionId=2&query=COMMGR&sort=cdate&order=DESC",
         sourceLabel: "Delta Download Center",
         version: "รุ่นล่าสุด (อ้างอิง v2.13+)",
         size: "~531 MB",
         steps: [
-          "กดปุ่มเปิดหน้า Delta Download Center → ค้นหาคำว่า \"COMMGR\"",
-          "เลือกดาวน์โหลดเวอร์ชันล่าสุด (สำหรับ Windows) หรือดาวน์โหลดผ่าน DIAInstaller",
+          "กดปุ่มเปิดหน้า Delta Download Center (ระบบค้นหาคำว่า \"COMMGR\" เรียงจากล่าสุดไว้ให้แล้ว)",
+          "เลือกดาวน์โหลดเวอร์ชันล่าสุดสำหรับ Windows (หรือกดติดตั้งจากภายใน DIAInstaller ก็ได้)",
           "แตกไฟล์ .zip ลงใน C:\\DeltaSetup\\ แล้วคลิกขวา setup.exe → Run as administrator",
           "ทดสอบเปิดไอคอน COMMGR จะเห็นโปรแกรมทำงานอยู่ที่ System Tray มุมขวาล่าง"
         ],
@@ -858,12 +857,12 @@
         title: "ISPSoft (โปรแกรมเขียน PLC AS320T)",
         desc: "เครื่องมือหลักสำหรับเขียน Ladder Diagram, Function Block, ST, ตั้งค่า HWCONFIG และ Online Monitor",
         searchKey: "ISPSoft",
-        url: "https://www.deltaww.com/en-US/DownloadCenter",
+        url: "https://www.deltaww.com/en-US/service-support/download-center?sectionId=2&query=ISPSoft&sort=cdate&order=DESC",
         sourceLabel: "Delta Download Center",
         version: "รุ่นล่าสุด (อ้างอิง v3.24+)",
         size: "~1.56 GB",
         steps: [
-          "กดปุ่มเปิดหน้า Delta Download Center → ค้นหาคำว่า \"ISPSoft\" (หรือเลือก Industrial Automation → PLC)",
+          "กดปุ่มเปิดหน้า Delta Download Center (ระบบค้นหาคำว่า \"ISPSoft\" เรียงจากล่าสุดไว้ให้แล้ว)",
           "ดาวน์โหลดเวอร์ชันล่าสุด แล้วแตกไฟล์ .zip ลงใน C:\\DeltaSetup\\",
           "คลิกขวาที่ตัวติดตั้ง → Run as administrator แล้วรอติดตั้งจนเสร็จ (~5–10 นาที)",
           "เปิดโปรแกรม ISPSoft เพื่อเช็กว่าเข้าหน้าเริ่มต้นได้ปกติ"
@@ -877,18 +876,18 @@
         dayLabel: "Day 2 • HMI",
         required: true,
         title: "DIAInstaller (ตัวติดตั้งชุดซอฟต์แวร์ DIA)",
-        desc: "ยูทิลิตี้สำหรับจัดการดาวน์โหลด/ติดตั้งและอัปเดตเครื่องมือในตระกูล DIA ของ Delta (แนะนำลงก่อน DIAScreen)",
+        desc: "ยูทิลิตี้สำหรับจัดการดาวน์โหลด/ติดตั้งโปรแกรมตระกูล DIA ของ Delta (ต้องลงทะเบียนและล็อกอินก่อนเข้าใช้งาน)",
         searchKey: "DIAInstaller",
         url: "https://diastudio.deltaww.com/",
         sourceLabel: "Delta DIAStudio Portal",
         version: "รุ่นล่าสุด (อ้างอิง v2.8+)",
         size: "~43 MB",
         steps: [
-          "กดปุ่มเปิดหน้า Delta DIAStudio Portal → ดาวน์โหลด \"DIAInstaller\" รุ่นล่าสุด",
-          "แตกไฟล์ .zip แล้วคลิกขวาที่ไฟล์ติดตั้ง → Run as administrator",
-          "ติดตั้งตามค่าเริ่มต้นจนเสร็จ แล้วใช้เป็นตัวจัดการลง/อัปเดต DIAScreen ได้สะดวกขึ้น"
+          "กดปุ่มเปิดหน้า Delta DIAStudio Portal → กด \"Sign up now\" เพื่อลงทะเบียนและยืนยันอีเมล แล้วล็อกอินเข้าใช้งาน",
+          "ดาวน์โหลดไฟล์ \"DIAInstaller\" รุ่นล่าสุด แล้วแตกไฟล์ .zip คลิกขวา → Run as administrator",
+          "เปิดโปรแกรม DIAInstaller ขึ้นมา (จะเห็นรายการแอป เช่น COMMGR, DIAScreen ฯลฯ พร้อมให้กด Download / Install ใน Mission 04)"
         ],
-        note: "DIAInstaller ช่วยตรวจสอบเวอร์ชันล่าสุดของซอฟต์แวร์ตระกูล DIA ให้อัตโนมัติ"
+        note: "ก่อนเข้าใช้งานจะต้องลงทะเบียนและล็อกอินก่อน (อีเมลยืนยันอาจใช้เวลาตอบกลับสักครู่) หากสมัคร/ล็อกอินไม่ได้ โปรดกดปุ่ม 'แจ้งปัญหาการติดตั้ง →' ด้านล่าง"
       },
       {
         id: "m4",
@@ -898,17 +897,17 @@
         required: true,
         title: "DIAScreen (โปรแกรมออกแบบ HMI DOP-107WV)",
         desc: "ออกแบบหน้าจอควบคุม, Element, Alarm, Trend/Data Log, Recipe, User Security และ Macro",
-        searchKey: "DIAScreen",
+        searchKey: "DIAScreen (ภายใน DIAInstaller)",
         url: "https://diastudio.deltaww.com/",
         sourceLabel: "Delta DIAStudio Portal",
         version: "รุ่นล่าสุด (อ้างอิง v1.8+)",
         size: "~1.60 GB",
         steps: [
-          "กดปุ่มเปิดหน้า Delta DIAStudio Portal → ดาวน์โหลด \"DIAScreen\" รุ่นล่าสุด (หรือติดตั้งผ่าน DIAInstaller)",
-          "แตกไฟล์ .zip ลงใน C:\\DeltaSetup\\ แล้วรันแบบ Run as administrator",
-          "รอติดตั้งจนเสร็จ (~5–10 นาที) แล้วเปิดโปรแกรมลองกด New Project เลือกรุ่น DOP-107WV"
+          "เปิดโปรแกรม DIAInstaller ที่ติดตั้งเสร็จจาก Mission 03",
+          "ค้นหาแถว \"DIAScreen\" แล้วกดปุ่ม Download / Install ได้เลย (แนะนำเลือกเวอร์ชันล่าสุด)",
+          "รอติดตั้งจนเสร็จ (~5–10 นาที) แล้วเปิด DIAScreen ลองกด New Project เลือกรุ่น DOP-107WV เพื่อเช็กความพร้อม"
         ],
-        note: "ไฟล์มีขนาดใหญ่ที่สุด (~1.60 GB) แนะนำให้ดาวน์โหลดและติดตั้งก่อนเข้าห้องเรียน"
+        note: "เมื่อดาวน์โหลดและติดตั้ง DIAInstaller แล้ว จะมีโปรแกรม DIAScreen อยู่ในรายการ สามารถกดติดตั้งจากใน DIAInstaller ได้ทันที"
       },
       {
         id: "m5",
@@ -918,17 +917,18 @@
         required: true,
         title: "ASDA-Soft (โปรแกรมตั้งค่า Servo A2 / B2)",
         desc: "ใช้เชื่อมต่อ Servo Drive ASDA-A2 / ASDA-B2 สำหรับ Jog, Homing, Auto-Tuning และอ่าน Alarm",
-        searchKey: "ASDA-Soft (ASDA-A2 / B2)",
-        url: "https://www.deltaww.com/en-US/products/AC-Servo-Motors-and-Drives/ASDA-A2-Series",
-        sourceLabel: "Delta ASDA-A2 Series",
+        searchKey: "ASDA-Soft",
+        url: "https://www.deltaww.com/en-US/service-support/download-center?sectionId=2&query=ASDA-Soft&sort=cdate&order=DESC",
+        sourceLabel: "Delta Download Center",
         version: "รุ่นล่าสุด (อ้างอิง v5.5+)",
         size: "~40 MB",
         steps: [
-          "กดปุ่มเปิดหน้า Delta ASDA-A2 Series → ไปที่แท็บ Resources / Download Center เพื่อหา \"ASDA-Soft\" รุ่นล่าสุด",
+          "กดปุ่มเปิดหน้า Delta Download Center (ระบบค้นหาคำว่า \"ASDA-Soft\" เรียงจากล่าสุดไว้ให้แล้ว)",
+          "เลือกดาวน์โหลดไฟล์ ASDA-Soft รุ่นล่าสุดสำหรับ ASDA-A2 / B2",
           "แตกไฟล์ .zip แล้วรันไฟล์ติดตั้งแบบ Run as administrator",
           "กด Next จนเสร็จ และอนุญาตให้ติดตั้ง USB Driver เมื่อหน้าต่างเด้งถาม"
         ],
-        note: "หากอนาคตหน้าโมเดลเปลี่ยน ให้ค้นหา \"ASDA-Soft\" หรือ \"ASDA-B2\" ใน Delta Download Center"
+        note: "ลิงก์เปิดตรงหน้า Delta Download Center พร้อมคำค้นหา ASDA-Soft (ไม่ต้องเข้าหน้าโมเดลเดิมที่ถูกยกเลิก)"
       },
       {
         id: "m6",
@@ -938,37 +938,17 @@
         required: true,
         title: "MDS VFD Explorer Lite (โปรแกรมตั้งค่า VFD)",
         desc: "ใช้ตั้งค่า Parameter, Monitor ความถี่/กระแส และทดสอบการทำงานสำหรับ VFD C2000+ และ MS300",
-        searchKey: "VFD Explorer / MS300 / C2000+",
-        url: "https://www.deltaww.com/en-US/DownloadCenter",
+        searchKey: "VFD-Explorer",
+        url: "https://www.deltaww.com/en-US/service-support/download-center?sectionId=2&query=VFD-Explorer&sort=cdate&order=DESC",
         sourceLabel: "Delta Download Center",
         version: "รุ่นล่าสุด (อ้างอิง v1.10+)",
         size: "~382 MB",
         steps: [
-          "กดปุ่มเปิดหน้า Delta Download Center → ค้นหา \"VFD Explorer\" หรือเลือก MS300 / C2000 Plus",
-          "ดาวน์โหลดเวอร์ชันล่าสุด แล้วแตกไฟล์ .zip ลงใน C:\\DeltaSetup\\",
+          "กดปุ่มเปิดหน้า Delta Download Center (ระบบค้นหาคำว่า \"VFD-Explorer\" เรียงจากล่าสุดไว้ให้แล้ว)",
+          "ดาวน์โหลด MDS VFD Explorer Lite เวอร์ชันล่าสุด แล้วแตกไฟล์ .zip ลงใน C:\\DeltaSetup\\",
           "คลิกขวาที่ตัวติดตั้ง → Run as administrator แล้วติดตั้งตามค่าเริ่มต้นจนเสร็จ"
         ],
         note: "ใช้ได้กับทั้งรุ่น MS300 และ C2000+ ในวันอบรมวันที่ 3"
-      },
-      {
-        id: "m7",
-        code: "BONUS 07",
-        day: "opt",
-        dayLabel: "Optional • ต่อยอด",
-        required: false,
-        title: "DIADesigner (แพลตฟอร์ม All-in-One ยุคใหม่)",
-        desc: "ทางเลือกเสริมสำหรับผู้ที่มีพื้นที่ว่างเหลือและต้องการทดลองใช้ซอฟต์แวร์บูรณาการรุ่นใหม่ของ Delta (ไม่นับรวมใน 6 ด่านบังคับ)",
-        searchKey: "DIADesigner",
-        url: "https://diastudio.deltaww.com/",
-        sourceLabel: "Delta DIAStudio Portal",
-        version: "รุ่นล่าสุด (อ้างอิง v1.13+)",
-        size: "~1.43 GB",
-        steps: [
-          "ตรวจสอบว่ามีพื้นที่ว่างใน Drive C อย่างน้อย 5 GB เพิ่มเติม",
-          "ดาวน์โหลด \"DIADesigner\" จาก Delta DIAStudio Portal หรือผ่าน DIAInstaller",
-          "ใช้สำหรับศึกษาต่อยอดหลังจบหลักสูตร"
-        ],
-        note: "ข้ามได้หากพื้นที่ฮาร์ดดิสก์เหลือน้อยหรือต้องการเตรียมเฉพาะ 6 ด่านหลัก"
       }
     ];
 

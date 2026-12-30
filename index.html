@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delta Academy 2026 — Setup Launchpad</title>
+  <style>
+    :root {
+      --delta-blue: #0087dc;
+      --delta-blue-dark: #0066a8;
+      --delta-navy: #0b1f3a;
+      --delta-navy-2: #122d52;
+      --delta-cyan: #00c2ff;
+      --delta-teal: #10b981;
+      --delta-amber: #f59e0b;
+      --delta-rose: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(11, 31, 58, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans Thai", "Leelawadee UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--delta-navy) 0%, #0e3360 55%, #0069b4 100%);
+      color: #fff;
+      padding: 36px 20px 68px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 194, 255, 0.22) 0%, rgba(0, 194, 255, 0) 70%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--delta-cyan);
+      box-shadow: 0 0 12px var(--delta-cyan);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+
+    .hw-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hw-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(11, 31, 58, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0f2fe;
+    }
+
+    /* Progress Panel */
+    .progress-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      margin-top: -42px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--delta-navy);
+    }
+
+    .progress-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .pct-badge {
+      background: #e0f2fe;
+      color: var(--delta-blue-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pct-badge.done {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--delta-blue) 0%, var(--delta-cyan) 100%);
+      transition: width 0.35s ease;
+    }
+
+    .bar-fill.done {
+      background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #f0f9ff;
+      color: var(--delta-blue);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      display: block;
+      font-size: 13.5px;
+    }
+
+    /* Ready Ticket (shown at 100%) */
+    .ready-ticket {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #10b981;
+      color: #064e3b;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ready-ticket.show {
+      display: flex;
+    }
+
+    .ready-ticket h3 {
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+
+    .ready-ticket p {
+      font-size: 13.5px;
+      color: #047857;
+    }
+
+    .student-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .student-box input {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #6ee7b7;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #fff;
+      min-width: 190px;
+    }
+
+    /* Filter Bar */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 14px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--delta-navy);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--delta-navy);
+      color: #fff;
+      border-color: var(--delta-navy);
+    }
+
+    /* Mission Cards */
+    .mission-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mission-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.04);
+      padding: 18px 20px;
+      transition: 0.2s ease;
+    }
+
+    .mission-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 8px 24px rgba(0, 135, 220, 0.1);
+    }
+
+    .mission-card.checked {
+      border-color: #10b981;
+      background: #fafffd;
+    }
+
+    .mission-card.hidden {
+      display: none;
+    }
+
+    .mission-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .check-wrap {
+      display: flex;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .mission-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--delta-teal);
+      cursor: pointer;
+    }
+
+    .mission-body {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .tag-mission { background: var(--delta-navy); color: #fff; }
+    .tag-day1 { background: #dbeafe; color: #1d4ed8; }
+    .tag-day2 { background: #ede9fe; color: #6d28d9; }
+    .tag-day3 { background: #fef3c7; color: #b45309; }
+    .tag-opt { background: #f1f5f9; color: #475569; border: 1px dashed #94a3b8; }
+    .tag-req { background: #fee2e2; color: #b91c1c; }
+
+    .mission-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .mission-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .file-info {
+      font-size: 12.5px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .mission-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 170px;
+      align-items: stretch;
+    }
+
+    .btn-dl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--delta-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .btn-dl:hover {
+      background: var(--delta-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-dl.opt {
+      background: #475569;
+    }
+
+    .btn-dl.opt:hover {
+      background: #334155;
+    }
+
+    .btn-guide {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--delta-navy);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-guide:hover {
+      background: #f8fafc;
+    }
+
+    .guide-drawer {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .guide-drawer.open {
+      display: block;
+    }
+
+    .guide-drawer ol {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .guide-drawer li {
+      margin-bottom: 5px;
+    }
+
+    .warn-note {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    /* Troubleshooting */
+    .accordion {
+      display: grid;
+      gap: 10px;
+    }
+
+    .acc-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .acc-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 15px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--delta-navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .acc-btn:hover {
+      background: #f8fafc;
+    }
+
+    .acc-content {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: #334155;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .acc-item.open .acc-content {
+      display: block;
+      padding-top: 12px;
+    }
+
+    .acc-content ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .acc-content li {
+      margin-bottom: 4px;
+    }
+
+    /* Instructor Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 58, 0.65);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 620px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h3 {
+      color: var(--delta-navy);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+
+    .modal p, .modal li {
+      font-size: 13.5px;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .modal ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      background: var(--delta-navy);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-family: inherit;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .mission-actions {
+        width: 100%;
+        flex-direction: row;
+      }
+      .btn-dl, .btn-guide {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          DELTA ACADEMY 2026 • PRE-WORK LAUNCHPAD
+        </div>
+      </div>
+      <h1>เตรียมเครื่องให้พร้อมก่อนลุยแล็บจริง!</h1>
+      <p>
+        ดาวน์โหลดและติดตั้งซอฟต์แวร์หลักทั้ง <strong>6 ด่าน (Mission 01–06)</strong> ก่อนเข้าห้องอบรมเวลา 09:00 น.
+        เมื่อติ๊กครบ 100% จะได้บัตร <strong>READY FOR DAY 1</strong> เพื่อแสดงให้ผู้สอนตรวจสอบได้ทันที
+      </p>
+      <div class="hw-pills">
+        <span class="hw-pill">Day 1: PLC AS320T</span>
+        <span class="hw-pill">Day 2: HMI DOP-107WV</span>
+        <span class="hw-pill">Day 3: VFD C2000+ / MS300</span>
+        <span class="hw-pill">Day 3: Servo ASDA-A2 / B2</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Progress Card -->
+    <section class="progress-card">
+      <div class="progress-top">
+        <div class="progress-title">ความคืบหน้าการเตรียมเครื่อง (Mission 01–06)</div>
+        <div class="progress-stats">
+          <span id="countText">0 / 6 ด่าน</span>
+          <span class="pct-badge" id="pctBadge">0%</span>
+        </div>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="barFill"></div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-icon">💻</div>
+          <div><strong>ระบบปฏิบัติการ</strong>Windows 10 / 11 (64-bit)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">💾</div>
+          <div><strong>พื้นที่ว่างแนะนำ</strong>12–15 GB (ไฟล์ติดตั้งรวม ~4.16 GB)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">🔌</div>
+          <div><strong>พอร์ตเชื่อมต่อ</strong>LAN (RJ45) หรือ USB-to-LAN</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">⏱️</div>
+          <div><strong>เวลาติดตั้งโดยประมาณ</strong>25–40 นาที (ทำก่อนวันอบรม)</div>
+        </div>
+      </div>
+
+      <!-- Ready Ticket -->
+      <div class="ready-ticket" id="readyTicket">
+        <div style="flex:1; min-width:240px;">
+          <h3>🎉 MISSION COMPLETE — พร้อมเข้าเรียน Delta Academy แล้ว!</h3>
+          <p>ติดตั้งครบทั้ง 6 ด่านหลักเรียบร้อยแล้ว กดปุ่มด้านขวาเพื่อไปหน้าเช็คชื่อ</p>
+        </div>
+        <button type="button" class="btn-primary" style="background:#059669; padding:12px 26px; font-size:15px;" onclick="openCheckinForm()">
+          เช็คชื่อ →
+        </button>
+      </div>
+    </section>
+
+    <!-- Missions Section -->
+    <div class="section-header">
+      <h2>รายการด่านติดตั้งซอฟต์แวร์ (Missions)</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all" onclick="filterMissions('all', this)">ทั้งหมด</button>
+        <button class="filter-btn" data-filter="day1" onclick="filterMissions('day1', this)">Day 1 (PLC)</button>
+        <button class="filter-btn" data-filter="day2" onclick="filterMissions('day2', this)">Day 2 (HMI)</button>
+        <button class="filter-btn" data-filter="day3" onclick="filterMissions('day3', this)">Day 3 (VFD/Servo)</button>
+        <button class="filter-btn" data-filter="opt" onclick="filterMissions('opt', this)">Optional</button>
+      </div>
+    </div>
+
+    <div class="mission-list" id="missionList"></div>
+
+    <!-- Troubleshooting -->
+    <div class="section-header">
+      <h2>คู่มือแก้ปัญหาเบื้องต้น (Troubleshooting)</h2>
+      <button type="button" class="btn-primary" style="background:#d97706;" onclick="openCheckinForm()">
+        แจ้งปัญหาการติดตั้ง →
+      </button>
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>1. แตกไฟล์ .zip ไม่ได้ หรือแจ้งว่า Path ยาวเกินไป</span>
+          <span>+</span>
+        </button>
+        <div class="acc-content">
+          <ul>
+            <li>ให้ย้ายไฟล์ <code>.zip</code> ไปไว้ที่โฟลเดอร์สั้นๆ เช่น <code>C:\DeltaSetup\</code> ก่อนทำการแตกไฟล์</li>
+            <li>แนะนำใช้โปรแกรม <strong>7-Zip</strong> หรือ <strong>WinRAR</strong> แทนการกดเปิดจากในไฟล์ zip โดยตรง (ต้อง Extract All ออกมาก่อนกดติดตั้งเสมอ)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>2. กดติดตั้งแล้ว Windows Defender / SmartScreen เตือนสีฟ้า</span>
+          <span>+</span>
+        </button>
+        <div class="acc-content">
+          <ul>
+            <li>คลิกที่ข้อความ <strong>More info (ข้อมูลเพิ่มเติม)</strong> → กด <strong>Run anyway (เรียกใช้ต่อไป)</strong></li>
+            <li>ไฟล์ทั้งหมดเป็นตัวติดตั้งมาตรฐานจาก Delta Electronics ที่ผู้สอนเตรียมไว้ให้</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>3. ติดตั้งค้าง หรือขึ้นสิทธิ์ไม่พอ (Permission Denied)</span>
+          <span>+</span>
+        </button>
+        <div class="acc-content">
+          <ul>
+            <li>คลิกขวาที่ไฟล์ <code>setup.exe</code> แล้วเลือก <strong>Run as administrator</strong></li>
+            <li>ปิดโปรแกรมเขียนโค้ดหรือ Antivirus ชั่วคราวระหว่างติดตั้ง และควร <strong>Restart เครื่อง 1 ครั้ง</strong> หลังลง COMMGR / ISPSoft / DIAScreen</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>4. เปิด COMMGR แล้วเชื่อมต่อ PLC AS320T ไม่ติดในวันเรียน</span>
+          <span>+</span>
+        </button>
+        <div class="acc-content">
+          <ul>
+            <li>ตรวจสอบว่าสาย LAN เสียบแน่น และตั้งค่า IP เครื่องคอมพิวเตอร์ให้อยู่ในวงเดียวกับ PLC (เช่น <code>192.168.1.x</code> โดยไม่ซ้ำกับอุปกรณ์อื่น)</li>
+            <li>ตรวจสอบว่าเลือก Driver Type เป็น <strong>Ethernet</strong> และกด <strong>Start</strong> ใน COMMGR แล้ว</li>
+            <li>บางกรณี Windows Firewall อาจบล็อกการค้นหา PLC ให้ทดสอบปิด Firewall ในเครือข่าย Private ชั่วคราวระหว่างเรียน</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">
+          <span>5. ใช้ MacBook (M1–M4) หรือเครื่องพื้นที่เหลือน้อยกว่า 10 GB</span>
+          <span>+</span>
+        </button>
+        <div class="acc-content">
+          <ul>
+            <li>ซอฟต์แวร์ Delta Industrial Automation ออกแบบสำหรับ <strong>Windows 10/11 (x86/x64)</strong> โดยตรง</li>
+            <li>หากใช้ MacBook แนะนำให้ใช้โน้ตบุ๊ก Windows สำรอง หรือแจ้งผู้สอนล่วงหน้าก่อนวันอบรมเพื่อจัดเตรียมเครื่องคู่กับเพื่อนในห้องแล็บ</li>
+            <li>หากพื้นที่เหลือน้อย ให้ลงเฉพาะ <strong>Mission 01–06</strong> (ข้าม Mission 07 Optional ได้เลย) และลบไฟล์ <code>.zip</code> หลังติดตั้งเสร็จเพื่อคืนพื้นที่ ~4.16 GB</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Delta Academy 2026 • Training Course Setup Launchpad (Official Delta Download Center Edition)</div>
+      <button class="reset-link" onclick="resetProgress()">ล้างค่าความคืบหน้าทั้งหมด (Reset Checklist)</button>
+    </div>
+
+  </main>
+
+  <script>
+    const MISSIONS = [
+      {
+        id: "m1",
+        code: "MISSION 01",
+        day: "day1",
+        dayLabel: "Day 1 • PLC",
+        required: true,
+        title: "COMMGR (ตัวกลางเชื่อมต่อ PLC)",
+        desc: "Communication Manager สำหรับเชื่อมต่อคอมพิวเตอร์กับ PLC AS320T (ติดตั้งเป็นตัวแรกก่อน ISPSoft)",
+        searchKey: "COMMGR",
+        url: "https://www.deltaww.com/en-US/DownloadCenter",
+        sourceLabel: "Delta Download Center",
+        version: "รุ่นล่าสุด (อ้างอิง v2.13+)",
+        size: "~531 MB",
+        steps: [
+          "กดปุ่มเปิดหน้า Delta Download Center → ค้นหาคำว่า \"COMMGR\"",
+          "เลือกดาวน์โหลดเวอร์ชันล่าสุด (สำหรับ Windows) หรือดาวน์โหลดผ่าน DIAInstaller",
+          "แตกไฟล์ .zip ลงใน C:\\DeltaSetup\\ แล้วคลิกขวา setup.exe → Run as administrator",
+          "ทดสอบเปิดไอคอน COMMGR จะเห็นโปรแกรมทำงานอยู่ที่ System Tray มุมขวาล่าง"
+        ],
+        note: "ต้องลงและเปิดใช้งาน COMMGR ก่อน จึงจะสั่ง Download/Online Monitor จาก ISPSoft ได้"
+      },
+      {
+        id: "m2",
+        code: "MISSION 02",
+        day: "day1",
+        dayLabel: "Day 1 • PLC",
+        required: true,
+        title: "ISPSoft (โปรแกรมเขียน PLC AS320T)",
+        desc: "เครื่องมือหลักสำหรับเขียน Ladder Diagram, Function Block, ST, ตั้งค่า HWCONFIG และ Online Monitor",
+        searchKey: "ISPSoft",
+        url: "https://www.deltaww.com/en-US/DownloadCenter",
+        sourceLabel: "Delta Download Center",
+        version: "รุ่นล่าสุด (อ้างอิง v3.24+)",
+        size: "~1.56 GB",
+        steps: [
+          "กดปุ่มเปิดหน้า Delta Download Center → ค้นหาคำว่า \"ISPSoft\" (หรือเลือก Industrial Automation → PLC)",
+          "ดาวน์โหลดเวอร์ชันล่าสุด แล้วแตกไฟล์ .zip ลงใน C:\\DeltaSetup\\",
+          "คลิกขวาที่ตัวติดตั้ง → Run as administrator แล้วรอติดตั้งจนเสร็จ (~5–10 นาที)",
+          "เปิดโปรแกรม ISPSoft เพื่อเช็กว่าเข้าหน้าเริ่มต้นได้ปกติ"
+        ],
+        note: "แนะนำ Restart เครื่อง 1 ครั้งหลังติดตั้งเสร็จ เพื่อให้ Driver และไลบรารีทำงานสมบูรณ์"
+      },
+      {
+        id: "m3",
+        code: "MISSION 03",
+        day: "day2",
+        dayLabel: "Day 2 • HMI",
+        required: true,
+        title: "DIAInstaller (ตัวติดตั้งชุดซอฟต์แวร์ DIA)",
+        desc: "ยูทิลิตี้สำหรับจัดการดาวน์โหลด/ติดตั้งและอัปเดตเครื่องมือในตระกูล DIA ของ Delta (แนะนำลงก่อน DIAScreen)",
+        searchKey: "DIAInstaller",
+        url: "https://diastudio.deltaww.com/",
+        sourceLabel: "Delta DIAStudio Portal",
+        version: "รุ่นล่าสุด (อ้างอิง v2.8+)",
+        size: "~43 MB",
+        steps: [
+          "กดปุ่มเปิดหน้า Delta DIAStudio Portal → ดาวน์โหลด \"DIAInstaller\" รุ่นล่าสุด",
+          "แตกไฟล์ .zip แล้วคลิกขวาที่ไฟล์ติดตั้ง → Run as administrator",
+          "ติดตั้งตามค่าเริ่มต้นจนเสร็จ แล้วใช้เป็นตัวจัดการลง/อัปเดต DIAScreen ได้สะดวกขึ้น"
+        ],
+        note: "DIAInstaller ช่วยตรวจสอบเวอร์ชันล่าสุดของซอฟต์แวร์ตระกูล DIA ให้อัตโนมัติ"
+      },
+      {
+        id: "m4",
+        code: "MISSION 04",
+        day: "day2",
+        dayLabel: "Day 2 • HMI",
+        required: true,
+        title: "DIAScreen (โปรแกรมออกแบบ HMI DOP-107WV)",
+        desc: "ออกแบบหน้าจอควบคุม, Element, Alarm, Trend/Data Log, Recipe, User Security และ Macro",
+        searchKey: "DIAScreen",
+        url: "https://diastudio.deltaww.com/",
+        sourceLabel: "Delta DIAStudio Portal",
+        version: "รุ่นล่าสุด (อ้างอิง v1.8+)",
+        size: "~1.60 GB",
+        steps: [
+          "กดปุ่มเปิดหน้า Delta DIAStudio Portal → ดาวน์โหลด \"DIAScreen\" รุ่นล่าสุด (หรือติดตั้งผ่าน DIAInstaller)",
+          "แตกไฟล์ .zip ลงใน C:\\DeltaSetup\\ แล้วรันแบบ Run as administrator",
+          "รอติดตั้งจนเสร็จ (~5–10 นาที) แล้วเปิดโปรแกรมลองกด New Project เลือกรุ่น DOP-107WV"
+        ],
+        note: "ไฟล์มีขนาดใหญ่ที่สุด (~1.60 GB) แนะนำให้ดาวน์โหลดและติดตั้งก่อนเข้าห้องเรียน"
+      },
+      {
+        id: "m5",
+        code: "MISSION 05",
+        day: "day3",
+        dayLabel: "Day 3 • Servo",
+        required: true,
+        title: "ASDA-Soft (โปรแกรมตั้งค่า Servo A2 / B2)",
+        desc: "ใช้เชื่อมต่อ Servo Drive ASDA-A2 / ASDA-B2 สำหรับ Jog, Homing, Auto-Tuning และอ่าน Alarm",
+        searchKey: "ASDA-Soft (ASDA-A2 / B2)",
+        url: "https://www.deltaww.com/en-US/products/AC-Servo-Motors-and-Drives/ASDA-A2-Series",
+        sourceLabel: "Delta ASDA-A2 Series",
+        version: "รุ่นล่าสุด (อ้างอิง v5.5+)",
+        size: "~40 MB",
+        steps: [
+          "กดปุ่มเปิดหน้า Delta ASDA-A2 Series → ไปที่แท็บ Resources / Download Center เพื่อหา \"ASDA-Soft\" รุ่นล่าสุด",
+          "แตกไฟล์ .zip แล้วรันไฟล์ติดตั้งแบบ Run as administrator",
+          "กด Next จนเสร็จ และอนุญาตให้ติดตั้ง USB Driver เมื่อหน้าต่างเด้งถาม"
+        ],
+        note: "หากอนาคตหน้าโมเดลเปลี่ยน ให้ค้นหา \"ASDA-Soft\" หรือ \"ASDA-B2\" ใน Delta Download Center"
+      },
+      {
+        id: "m6",
+        code: "MISSION 06",
+        day: "day3",
+        dayLabel: "Day 3 • VFD",
+        required: true,
+        title: "MDS VFD Explorer Lite (โปรแกรมตั้งค่า VFD)",
+        desc: "ใช้ตั้งค่า Parameter, Monitor ความถี่/กระแส และทดสอบการทำงานสำหรับ VFD C2000+ และ MS300",
+        searchKey: "VFD Explorer / MS300 / C2000+",
+        url: "https://www.deltaww.com/en-US/DownloadCenter",
+        sourceLabel: "Delta Download Center",
+        version: "รุ่นล่าสุด (อ้างอิง v1.10+)",
+        size: "~382 MB",
+        steps: [
+          "กดปุ่มเปิดหน้า Delta Download Center → ค้นหา \"VFD Explorer\" หรือเลือก MS300 / C2000 Plus",
+          "ดาวน์โหลดเวอร์ชันล่าสุด แล้วแตกไฟล์ .zip ลงใน C:\\DeltaSetup\\",
+          "คลิกขวาที่ตัวติดตั้ง → Run as administrator แล้วติดตั้งตามค่าเริ่มต้นจนเสร็จ"
+        ],
+        note: "ใช้ได้กับทั้งรุ่น MS300 และ C2000+ ในวันอบรมวันที่ 3"
+      },
+      {
+        id: "m7",
+        code: "BONUS 07",
+        day: "opt",
+        dayLabel: "Optional • ต่อยอด",
+        required: false,
+        title: "DIADesigner (แพลตฟอร์ม All-in-One ยุคใหม่)",
+        desc: "ทางเลือกเสริมสำหรับผู้ที่มีพื้นที่ว่างเหลือและต้องการทดลองใช้ซอฟต์แวร์บูรณาการรุ่นใหม่ของ Delta (ไม่นับรวมใน 6 ด่านบังคับ)",
+        searchKey: "DIADesigner",
+        url: "https://diastudio.deltaww.com/",
+        sourceLabel: "Delta DIAStudio Portal",
+        version: "รุ่นล่าสุด (อ้างอิง v1.13+)",
+        size: "~1.43 GB",
+        steps: [
+          "ตรวจสอบว่ามีพื้นที่ว่างใน Drive C อย่างน้อย 5 GB เพิ่มเติม",
+          "ดาวน์โหลด \"DIADesigner\" จาก Delta DIAStudio Portal หรือผ่าน DIAInstaller",
+          "ใช้สำหรับศึกษาต่อยอดหลังจบหลักสูตร"
+        ],
+        note: "ข้ามได้หากพื้นที่ฮาร์ดดิสก์เหลือน้อยหรือต้องการเตรียมเฉพาะ 6 ด่านหลัก"
+      }
+    ];
+
+    // =========================================================================
+    // ลิงก์ Google Form สำหรับนักศึกษากดเช็คชื่อ (ใช้ /viewform ไม่ใช่ /edit)
+    // =========================================================================
+    const CHECKIN_FORM_URL = "https://docs.google.com/forms/d/1mm0n1lVQZaw49sAZh91LNT_jAeROANqeTKMQ8ve76tE/viewform";
+
+    const STORAGE_KEY = "delta_academy_2026_setup_state";
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function openCheckinForm() {
+      if (!CHECKIN_FORM_URL.trim()) {
+        alert("ยังไม่ได้ใส่ลิงก์ Google Form ในไฟล์นี้");
+        return;
+      }
+      window.open(CHECKIN_FORM_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function renderMissions() {
+      const state = loadState();
+      const list = document.getElementById("missionList");
+      list.innerHTML = MISSIONS.map((m) => {
+        const isChecked = !!state[m.id];
+        const dayClass = m.day === "day1" ? "tag-day1" : m.day === "day2" ? "tag-day2" : m.day === "day3" ? "tag-day3" : "tag-opt";
+        const reqBadge = m.required
+          ? `<span class="tag tag-req">จำเป็น</span>`
+          : `<span class="tag tag-opt">Optional</span>`;
+        const stepsHtml = m.steps.map((s) => `<li>${s}</li>`).join("");
+        const noteHtml = m.note ? `<div class="warn-note">💡 ${m.note}</div>` : "";
+        return `
+          <article class="mission-card ${isChecked ? "checked" : ""}" data-day="${m.day}" id="card-${m.id}">
+            <div class="mission-main">
+              <div class="check-wrap">
+                <input type="checkbox" class="mission-check" id="chk-${m.id}" ${isChecked ? "checked" : ""}
+                  aria-label="ติดตั้ง ${m.title} เรียบร้อย" onchange="toggleMission('${m.id}', this.checked)" />
+              </div>
+              <div class="mission-body">
+                <div class="tag-row">
+                  <span class="tag tag-mission">${m.code}</span>
+                  <span class="tag ${dayClass}">${m.dayLabel}</span>
+                  ${reqBadge}
+                </div>
+                <div class="mission-title">${m.title}</div>
+                <div class="mission-sub">${m.desc}</div>
+                <div class="file-info">
+                  <span>🔍 ค้นหา: ${m.searchKey}</span>
+                  <span>🏷️ ${m.version}</span>
+                  <span>📏 ${m.size}</span>
+                </div>
+              </div>
+              <div class="mission-actions">
+                <a class="btn-dl ${m.required ? "" : "opt"}" href="${m.url}" target="_blank" rel="noopener noreferrer">
+                  ⬇ ดาวน์โหลด (${m.sourceLabel})
+                </a>
+                <button class="btn-guide" onclick="toggleGuide('${m.id}')">วิธีติดตั้งทีละขั้น</button>
+              </div>
+            </div>
+            <div class="guide-drawer" id="guide-${m.id}">
+              <strong>ขั้นตอนการติดตั้ง ${m.title}:</strong>
+              <ol>${stepsHtml}</ol>
+              ${noteHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateProgress();
+    }
+
+    function toggleMission(id, checked) {
+      const state = loadState();
+      state[id] = checked;
+      saveState(state);
+      const card = document.getElementById(`card-${id}`);
+      if (card) card.classList.toggle("checked", checked);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const state = loadState();
+      const requiredMissions = MISSIONS.filter((m) => m.required);
+      const doneCount = requiredMissions.filter((m) => state[m.id]).length;
+      const total = requiredMissions.length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      document.getElementById("countText").textContent = `${doneCount} / ${total} ด่าน`;
+      const pctBadge = document.getElementById("pctBadge");
+      const barFill = document.getElementById("barFill");
+      const ticket = document.getElementById("readyTicket");
+
+      pctBadge.textContent = `${pct}%`;
+      barFill.style.width = `${pct}%`;
+
+      const allDone = doneCount === total;
+      pctBadge.classList.toggle("done", allDone);
+      barFill.classList.toggle("done", allDone);
+      ticket.classList.toggle("show", allDone);
+    }
+
+    function toggleGuide(id) {
+      document.getElementById(`guide-${id}`).classList.toggle("open");
+    }
+
+    function filterMissions(filter, btn) {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".mission-card").forEach((card) => {
+        const show = filter === "all" || card.dataset.day === filter;
+        card.classList.toggle("hidden", !show);
+      });
+    }
+
+    function toggleAcc(btn) {
+      const item = btn.parentElement;
+      const isOpen = item.classList.toggle("open");
+      btn.querySelector("span:last-child").textContent = isOpen ? "−" : "+";
+    }
+
+    function resetProgress() {
+      if (!confirm("ต้องการล้างเครื่องหมายถูกทั้งหมดใช่หรือไม่?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderMissions();
+    }
+
+    // Init
+    renderMissions();
+  </script>
+</body>
+</html>
